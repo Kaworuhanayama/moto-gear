@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  /* Nvidia/Premium Tech Green */
+  --color-primary: #76b900; 
+  --color-primary-dark: #5c9000; 
+  --color-dark-bg: #000000; /* True Black */
+  --color-dark-surface: #0a0a0a; /* Very Dark Gray */
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-slate-200 font-sans antialiased overflow-x-hidden;
+    /* Custom Scrollbar for premium feel */
+    scrollbar-width: thin;
+    scrollbar-color: #333 #000;
+  }
+  
+  body::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  body::-webkit-scrollbar-track {
+    background: #000;
+  }
+  
+  body::-webkit-scrollbar-thumb {
+    background-color: #333;
+    border-radius: 20px;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-dark-surface/60 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.8)];
+  }
+  
+  .glass-card {
+    @apply bg-[#050505]/80 backdrop-blur-xl border border-white/5 rounded-3xl shadow-2xl transition-all;
+  }
+  
+  .dot-bg {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 20px rgba(118, 185, 0, 0.5);
+  }
+  
+  .glow-border {
+    box-shadow: 0 0 15px rgba(118, 185, 0, 0.2), inset 0 0 20px rgba(118, 185, 0, 0.1);
+  }
+}
